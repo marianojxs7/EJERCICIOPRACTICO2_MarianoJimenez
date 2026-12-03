@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:replace="~{fragments/header :: head('Inicio')}">
+    <title>Cine Luciérnaga</title>
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: menu}"></div>
+
+<header class="hero-inicio text-white text-center">
+    <div class="container py-5">
+        <h1 class="display-3 fw-bold">Cine Luciérnaga</h1>
+        <p class="lead">
+            Vive la magia del cine. Tu próxima historia comienza aquí.
+        </p>
+        <a th:href="@{/cartelera}" class="btn btn-warning btn-lg mt-3">
+            Ver cartelera
+        </a>
+    </div>
+</header>
+
+<main class="container my-5">
+
+    <section class="text-center mb-5">
+        <h2 class="fw-bold">Bienvenidos a Cine Luciérnaga</h2>
+        <p class="text-muted">
+            Disfruta de las mejores películas, consulta nuestros horarios
+            y reserva tus entradas para vivir una experiencia inolvidable.
+        </p>
+    </section>
+
+    <section class="row align-items-center g-4 mb-5">
+        <div class="col-lg-6">
+            <h3 class="fw-bold">Descubre nuestras próximas funciones</h3>
+            <p>
+                Explora nuestra cartelera y encuentra la película perfecta
+                para disfrutar con familiares o amigos.
+            </p>
+            <a th:href="@{/cartelera}" class="btn btn-dark">
+                Consultar cartelera
+            </a>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="ratio ratio-16x9">
+                <iframe
+                    src="https://www.youtube.com/embed/YoHD9XEInc0"
+                    title="Tráiler de película"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-light rounded p-4 text-center">
+        <h3 class="fw-bold">¿Todavía no tienes una cuenta?</h3>
+        <p>
+            Regístrate para reservar tus entradas y consultar tus reservas.
+        </p>
+        <a th:href="@{/registro}" class="btn btn-warning"
+           sec:authorize="isAnonymous()">
+            Crear cuenta
+        </a>
+        <a th:href="@{/reservas}" class="btn btn-dark"
+           sec:authorize="hasRole('USUARIO')">
+            Mis reservas
+        </a>
+    </section>
+
+</main>
+
+<div th:replace="~{fragments/header :: pie}"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/header :: head('Administrar funciones')}">
+    <title>Administrar funciones</title>
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: menu}"></div>
+
+<main class="container my-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fw-bold">Administrar funciones</h1>
+
+        <a th:href="@{/admin/funciones/nueva}"
+           class="btn btn-warning">
+            Agregar función
+        </a>
+    </div>
+
+    <div th:if="${mensajeExito}"
+         class="alert alert-success"
+         th:text="${mensajeExito}">
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-striped table-hover align-middle">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Película</th>
+                    <th>Sala</th>
+                    <th>Fecha y hora</th>
+                    <th>Precio</th>
+                    <th>Capacidad</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="funcion : ${funciones}">
+
+                    <td th:text="${funcion.id}"></td>
+
+                    <td th:text="${funcion.pelicula.titulo}"></td>
+
+                    <td th:text="${funcion.sala}"></td>
+
+                    <td th:text="${#temporals.format(funcion.fechaHora, 'dd/MM/yyyy HH:mm')}"></td>
+
+                    <td>
+                        ₡<span th:text="${#numbers.formatDecimal(funcion.precio, 1, 'POINT', 2, 'COMMA')}"></span>
+                    </td>
+
+                    <td th:text="${funcion.capacidad}"></td>
+
+                    <td>
+                        <span th:if="${funcion.activa}"
+                              class="badge bg-success">
+                            Activa
+                        </span>
+
+                        <span th:unless="${funcion.activa}"
+                              class="badge bg-secondary">
+                            Inactiva
+                        </span>
+                    </td>
+
+                    <td>
+                        <a th:href="@{/admin/funciones/editar/{id}(id=${funcion.id})}"
+                           class="btn btn-primary btn-sm">
+                            Editar
+                        </a>
+
+                        <a th:if="${funcion.activa}"
+                           th:href="@{/admin/funciones/eliminar/{id}(id=${funcion.id})}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('¿Deseas desactivar esta función?');">
+                            Desactivar
+                        </a>
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(funciones)}">
+                    <td colspan="8" class="text-center">
+                        No hay funciones registradas.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a th:href="@{/admin}" class="btn btn-secondary">
+        Volver al panel
+    </a>
+
+</main>
+
+<div th:replace="~{fragments/header :: pie}"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

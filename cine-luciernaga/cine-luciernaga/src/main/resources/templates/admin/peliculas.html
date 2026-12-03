@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/header :: head('Administrar películas')}">
+    <title>Administrar películas</title>
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: menu}"></div>
+
+<main class="container my-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fw-bold">Administrar películas</h1>
+
+        <a th:href="@{/admin/peliculas/nueva}"
+           class="btn btn-warning">
+            Agregar película
+        </a>
+    </div>
+
+    <div th:if="${mensajeExito}"
+         class="alert alert-success"
+         th:text="${mensajeExito}">
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-striped table-hover align-middle">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Género</th>
+                    <th>Duración</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="pelicula : ${peliculas}">
+
+                    <td th:text="${pelicula.id}"></td>
+
+                    <td th:text="${pelicula.titulo}"></td>
+
+                    <td th:text="${pelicula.genero}"></td>
+
+                    <td>
+                        <span th:text="${pelicula.duracionMin}"></span>
+                        minutos
+                    </td>
+
+                    <td>
+                        <span th:if="${pelicula.activa}"
+                              class="badge bg-success">
+                            Activa
+                        </span>
+
+                        <span th:unless="${pelicula.activa}"
+                              class="badge bg-secondary">
+                            Inactiva
+                        </span>
+                    </td>
+
+                    <td>
+                        <a th:href="@{/admin/peliculas/editar/{id}(id=${pelicula.id})}"
+                           class="btn btn-primary btn-sm">
+                            Editar
+                        </a>
+
+                        <a th:if="${pelicula.activa}"
+                           th:href="@{/admin/peliculas/eliminar/{id}(id=${pelicula.id})}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('¿Deseas desactivar esta película?');">
+                            Desactivar
+                        </a>
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(peliculas)}">
+                    <td colspan="6" class="text-center">
+                        No hay películas registradas.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a th:href="@{/admin}" class="btn btn-secondary">
+        Volver al panel
+    </a>
+
+</main>
+
+<div th:replace="~{fragments/header :: pie}"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
