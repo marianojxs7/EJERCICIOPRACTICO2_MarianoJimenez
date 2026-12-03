@@ -90,7 +90,7 @@ spring.jpa.show-sql=true
 spring.jpa.properties.hibernate.format_sql=true
 ```
 
-**Importante:** sustituir `TU_PASSWORD` por la contraseña local de MySQL. No publicar contraseñas reales ni credenciales personales en GitHub.
+**Importante:** sustituir `TU_PASSWORD` por la contraseña local de MySQL.
 
 La propiedad `spring.jpa.hibernate.ddl-auto=validate` permite comprobar que las entidades JPA coincidan con la estructura de la base de datos.
 
